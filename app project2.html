@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisan Gifts - Handcrafted with Love</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .cart-bounce {
+            animation: bounce 0.3s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .product-hover {
+            transition: all 0.3s ease;
+        }
+        .product-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-50 to-orange-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="text-3xl">🎨</div>
+                    <h1 class="text-2xl font-bold text-gray-800">Artisan Gifts</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-rose-600 transition-colors">Home</a>
+                    <a href="#products" class="text-gray-600 hover:text-rose-600 transition-colors">Products</a>
+                    <a href="#about" class="text-gray-600 hover:text-rose-600 transition-colors">About</a>
+                    <a href="#contact" class="text-gray-600 hover:text-rose-600 transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="cart-btn" class="relative bg-rose-600 text-white px-4 py-2 rounded-full hover:bg-rose-700 transition-colors">
+                        🛒 Cart (<span id="cart-count">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-5xl font-bold text-gray-800 mb-6">Handcrafted Gifts with Love</h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Discover unique, artisan-made gifts perfect for every occasion. Each piece tells a story and brings joy to your loved ones.</p>
+            <button onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})" class="bg-rose-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-rose-700 transition-colors shadow-lg">
+                Shop Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Our Featured Crafts</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gradient-to-r from-rose-100 to-orange-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8">About Artisan Gifts</h2>
+            <p class="text-lg text-gray-600 mb-6">We partner with talented artisans from around the world to bring you unique, handcrafted gifts that celebrate creativity and tradition.</p>
+            <p class="text-lg text-gray-600">Every purchase supports independent artists and helps preserve traditional crafting techniques for future generations.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Get in Touch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-semibold text-gray-800">Contact Information</h3>
+                    <p class="text-gray-600">📧 craftybabz@gmail.com</p>
+                    <p class="text-gray-600">📞 +91 9207890205</p>
+                    <p class="text-gray-600">📍 Kanjirappally, Kottayam, Kerala</p>
+
+                </div>
+                <form class="space-y-4" onsubmit="handleContactForm(event)">
+                    <input type="text" placeholder="Your Name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent" required>
+                    <input type="email" placeholder="Your Email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent" required>
+                    <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-transparent" required></textarea>
+                    <button type="submit" class="w-full bg-rose-600 text-white py-3 rounded-lg hover:bg-rose-700 transition-colors font-semibold">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">Shopping Cart</h3>
+                    <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="cart-items" class="space-y-4 mb-6">
+                    <!-- Cart items will be populated here -->
+                </div>
+                <div class="border-t pt-4">
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-gray-800 mb-2">Gift Packaging Options:</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="packaging" value="basic" checked class="mr-2">
+                                <span class="text-sm">Basic Gift Box (Free)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="packaging" value="premium" class="mr-2">
+                                <span class="text-sm">Premium Gift Box with Ribbon (+$5.99)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="packaging" value="luxury" class="mr-2">
+                                <span class="text-sm">Luxury Gift Basket (+$12.99)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold text-gray-800 mb-2">Gift Message (Optional):</label>
+                        <textarea id="gift-message" placeholder="Add a personal message..." class="w-full px-3 py-2 border border-gray-300 rounded text-sm" rows="2"></textarea>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg font-semibold">Total: $<span id="cart-total">0.00</span></span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-rose-600 text-white py-3 rounded-lg hover:bg-rose-700 transition-colors font-semibold">
+                        Create My Custom Gift (Demo)
+                    </button>
+                    <p class="text-sm text-gray-500 mt-2 text-center">This is a demo checkout - no actual payment will be processed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="text-3xl mb-4">🎨</div>
+            <h3 class="text-2xl font-bold mb-4">Artisan Gifts</h3>
+            <p class="text-gray-400 mb-6">Handcrafted with love, delivered with care</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Shipping Info</a>
+            </div>
+            <p class="text-gray-500 mt-8">&copy; 2024 Artisan Gifts. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product data
+        const products = [
+            {
+                id: 1,
+                name: "Kit Kat Bars",
+                price: 749,
+                image: "🍫",
+                imageUrl: "https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.shutterstock.com%2Fsearch%2Fkit-kat-bars&psig=AOvVaw2TuYtPeQZb9BUpWCkmTQmn&ust=1759670773527000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCPi65f3SipADFQAAAAAdAAAAABAE",
+                description: "Crispy wafer fingers covered in milk chocolate",
+                category: "Chocolates"
+            },
+            {
+                id: 2,
+                name: "Snickers Bars",
+                price: 829,
+                image: "🥜",
+                imageUrl: "https://images.unsplash.com/photo-1571197119282-7c4e99e6e3d6?w=400&h=300&fit=crop&q=80",
+                description: "Nougat, caramel and peanuts covered in milk chocolate",
+                category: "Chocolates"
+            },
+            {
+                id: 3,
+                name: "Twix Bars",
+                price: 709,
+                image: "🍪",
+                imageUrl: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&h=300&fit=crop&q=80",
+                description: "Crunchy cookie, caramel and milk chocolate",
+                category: "Chocolates"
+            },
+            {
+                id: 4,
+                name: "Hershey's Kisses",
+                price: 1079,
+                image: "💋",
+                imageUrl: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&h=300&fit=crop&q=80",
+                description: "Classic milk chocolate drops in foil wrapping",
+                category: "Chocolates"
+            },
+            {
+                id: 5,
+                name: "Ferrero Rocher",
+                price: 1419,
+                image: "✨",
+                imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&q=80",
+                description: "Hazelnut chocolates with crispy wafer shell",
+                category: "Chocolates"
+            },
+            {
+                id: 6,
+                name: "Toblerone",
+                price: 1209,
+                image: "🔺",
+                imageUrl: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=400&h=300&fit=crop&q=80",
+                description: "Swiss milk chocolate with honey and almond nougat",
+                category: "Chocolates"
+            },
+            {
+                id: 7,
+                name: "Lindt Truffles",
+                price: 1589,
+                image: "🍫",
+                imageUrl: "https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400&h=300&fit=crop&q=80",
+                description: "Premium Swiss chocolate truffles with smooth centers",
+                category: "Chocolates"
+            },
+            {
+                id: 8,
+                name: "M&M's Variety Pack",
+                price: 999,
+                image: "🌈",
+                imageUrl: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=400&h=300&fit=crop&q=80",
+                description: "Colorful chocolate candies in assorted flavors",
+                category: "Chocolates"
+            },
+            {
+                id: 9,
+                name: "Godiva Chocolate Box",
+                price: 2089,
+                image: "🎁",
+                imageUrl: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&h=300&fit=crop&q=80",
+                description: "Luxury Belgian chocolates in elegant gift box",
+                category: "Chocolates"
+            },
+            {
+                id: 10,
+                name: "Chocolate Covered Strawberries",
+                price: 1669,
+                image: "🍓",
+                imageUrl: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&h=300&fit=crop&q=80",
+                description: "Fresh strawberries dipped in premium chocolate",
+                category: "Chocolates"
+            },
+            {
+                id: 11,
+                name: "Red Roses Bouquet",
+                price: 2919,
+                image: "🌹",
+                imageUrl: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&h=300&fit=crop",
+                description: "Classic dozen red roses beautifully arranged",
+                category: "Flowers"
+            },
+            {
+                id: 12,
+                name: "Pink Tulips",
+                price: 2419,
+                image: "🌷",
+                imageUrl: "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=400&h=300&fit=crop",
+                description: "Fresh pink tulips in elegant arrangement",
+                category: "Flowers"
+            },
+            {
+                id: 13,
+                name: "Sunflower Bouquet",
+                price: 2209,
+                image: "🌻",
+                imageUrl: "https://images.unsplash.com/photo-1597848212624-e6ec2d17d05a?w=400&h=300&fit=crop",
+                description: "Bright sunflowers to bring joy and warmth",
+                category: "Flowers"
+            },
+            {
+                id: 14,
+                name: "Mixed Wildflowers",
+                price: 2089,
+                image: "💐",
+                imageUrl: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&h=300&fit=crop",
+                description: "Colorful mix of seasonal wildflowers",
+                category: "Flowers"
+            },
+            {
+                id: 15,
+                name: "White Lilies",
+                price: 2749,
+                image: "🤍",
+                imageUrl: "https://images.unsplash.com/photo-1586137777206-3175c8b0e8c5?w=400&h=300&fit=crop",
+                description: "Elegant white lilies for special occasions",
+                category: "Flowers"
+            },
+            {
+                id: 16,
+                name: "Lavender Sprigs",
+                price: 1589,
+                image: "💜",
+                imageUrl: "https://images.unsplash.com/photo-1611909023032-2d6b3134ecba?w=400&h=300&fit=crop",
+                description: "Fragrant lavender sprigs for relaxation",
+                category: "Flowers"
+            }
+        ];
+
+        let cart = [];
+
+        // Render products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden product-hover">
+                    <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                        ${product.imageUrl ? 
+                            `<img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                             <div class="text-6xl hidden">${product.image}</div>` :
+                            `<div class="text-6xl">${product.image}</div>`
+                        }
+                    </div>
+                    <div class="p-6">
+                        <div class="text-center">
+                            <span class="inline-block bg-rose-100 text-rose-800 text-xs px-2 py-1 rounded-full mb-2">${product.category}</span>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">${product.name}</h3>
+                            <p class="text-gray-600 mb-4">${product.description}</p>
+                        </div>
+                        
+                        <div class="flex justify-between items-center pt-4 border-t">
+                            <span class="text-2xl font-bold text-rose-600">₹${product.price}</span>
+                            <button onclick="addToCart(${product.id})" class="bg-rose-600 text-white px-4 py-2 rounded-full hover:bg-rose-700 transition-colors">
+                                Add to Gift
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartUI();
+            
+            // Add bounce animation to cart button
+            const cartBtn = document.getElementById('cart-btn');
+            cartBtn.classList.add('cart-bounce');
+            setTimeout(() => cartBtn.classList.remove('cart-bounce'), 300);
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            renderCartItems();
+        }
+
+        // Render cart items
+        function renderCartItems() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Your gift is empty<br><small>Add items to create your custom gift</small></p>';
+                cartTotal.textContent = '0.00';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center py-2 border-b">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-2xl">${item.image}</span>
+                        <div>
+                            <p class="font-semibold">${item.name}</p>
+                            <p class="text-sm text-gray-600">₹${item.price} x ${item.quantity}</p>
+                            <p class="text-xs text-rose-600">${item.category}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">-</button>
+                        <span class="w-8 text-center">${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300">+</button>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-2">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const itemsTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const packagingCost = getPackagingCost();
+            const total = itemsTotal + packagingCost;
+            cartTotal.textContent = total.toFixed(2);
+        }
+
+        // Get packaging cost
+        function getPackagingCost() {
+            const selectedPackaging = document.querySelector('input[name="packaging"]:checked');
+            if (!selectedPackaging) return 0;
+            
+            switch(selectedPackaging.value) {
+                case 'premium': return 5.99;
+                case 'luxury': return 12.99;
+                default: return 0;
+            }
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Open cart
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        });
+
+        // Close cart
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            alert('Thank you for your demo purchase! In a real store, you would be redirected to a secure payment processor.');
+            cart = [];
+            updateCartUI();
+            closeCart();
+        }
+
+        // Handle contact form
+        function handleContactForm(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            event.target.reset();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('cart-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeCart();
+            }
+        });
+
+        // Add event listeners for packaging changes
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'packaging') {
+                renderCartItems();
+            }
+        });
+
+        // Initialize
+        renderProducts();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9894f9dd45421192',t:'MTc1OTU4NDAyMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
